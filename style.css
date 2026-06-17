@@ -1,0 +1,567 @@
+/* 1. Global Reset & Theme Variables */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #0b0f07; /* Ultra dark blackish-green background */
+  overflow-x: hidden;
+}
+
+/* 2. Hero Banner Container (Star Background Effect) */
+.hero-banner {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 8%;
+  /* CSS Radial Gradients to create multiple glowing stars */
+  background-image: 
+    radial-gradient(circle, #fff 1px, transparent 1px),
+    radial-gradient(circle, rgba(76, 184, 23, 0.4) 2px, transparent 2px),
+    radial-gradient(circle, #fff 1.5px, transparent 1.5px);
+  background-size: 180px 180px, 290px 290px, 390px 390px;
+  background-position: 0 0, 50px 70px, 120px 240px;
+}
+
+/* Back arrow and top utility menu */
+.top-nav {
+  position: absolute;
+  top: 30px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  color: #fff;
+  font-size: 1.5rem;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.top-nav .right-icons i {
+  margin-left: 20px;
+}
+
+/* 3. Asymmetric Green Circle Element */
+.green-circle-blob {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 550px;
+  height: 550px;
+  background-color: #4cb817; /* Signature Vibrant Leaf Green */
+  /* Gives the exact organic/asymmetric circle shape from design */
+  border-radius: 43% 57% 41% 59% / 57% 45% 55% 43%;
+  z-index: 1;
+  opacity: 0.95;
+}
+
+/* 4. Left Content Layout (Name & Post) */
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 55%;
+}
+
+.hero-content h1 {
+  font-size: 5rem;
+  font-weight: 800;
+  color: #79ca49; /* Lighter bright green for emphasis */
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.hero-content p.subtitle {
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-top: -5px;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+  text-transform: lowercase; /* Matches the 'botanist' styling */
+}
+
+/* 5. Botany Laboratory Tools Images/Icons Grid */
+.botany-icons-grid {
+  display: flex;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.icon-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(121, 202, 73, 0.2);
+  padding: 18px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 90px;
+  color: #79ca49;
+  font-size: 1.8rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.icon-card:hover {
+  transform: translateY(-5px);
+  background: rgba(76, 184, 23, 0.15);
+  border-color: #4cb817;
+  box-shadow: 0 0 15px rgba(76, 184, 23, 0.3);
+}
+
+.icon-card span {
+  font-size: 0.65rem;
+  color: #fff;
+  margin-top: 5px;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* 6. Right Content Layout (Main Profile Photo) */
+/* ================= UPDATED IMAGE WITH CIRCLE & BLUR SIDES ================= */
+.hero-image-wrapper {
+  position: absolute;
+  right: 8%;             /* Image ko screen ke right side mein align karne ke liye */
+  top: 50%;              /* Vertically perfectly center karne ke liye */
+  transform: translateY(-50%);
+  width: 480px;          /* Frame ki width (Aap apne hisab se change kar sakte hain) */
+  height: 480px;         /* Frame ki height - perfect circle ke liye width aur height same rakhein */
+  z-index: 2;
+  border-radius: 50%;    /* Isse aapka frame completely gol (circle) ho jayega */
+  overflow: hidden;      /* Isse image ka baaki hissa circle ke andar hi crop rahega */
+  
+  /* Green border line jo circle ko sharp karegi */
+  border: 4px solid #79ca49; 
+  
+  /* BOX-SHADOW FOR THE BLUR EFFECT: 
+     Pehle do shadow bahar solid glow denge, aur teesra bada shadow ('60px' blur) 
+     sides ko halka aur soft blurred bokeh vibe dega jaisa aapko chahiye tha */
+  box-shadow: 
+    0 0 20px rgba(76, 184, 23, 0.6), 
+    0 0 40px rgba(255, 255, 255, 0.2),
+    0 0 60px rgba(255, 255, 255, 0.4); 
+    
+  background-color: rgba(11, 15, 7, 0.5); /* Circle ke andar halka dark tint taaki photo pop ho */
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;     /* Aapki png stretch nahi hogi aur frame mein perfectly fit baithegi */
+  object-position: center top; /* Isse aapka face upar center mein focused rahega */
+  
+  /* FILTER FOR EXTENDED GLOW: 
+     Isse aapke transparent cutout ke edges par ek soft green-yellow highlight shadow banega */
+  filter: drop-shadow(0px 0px 15px rgba(121, 202, 73, 0.4));
+}
+/* Responsive adjustments for mobile screens */
+@media (max-width: 968px) {
+  .hero-banner {
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 100px;
+  }
+  
+  .green-circle-blob {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .hero-content h1 { 
+    font-size: 3rem; 
+  }
+  
+  .hero-content p.subtitle { 
+    font-size: 1.5rem; 
+  }
+  
+  .hero-image-wrapper {
+    position: relative;
+    width: 280px;
+    height: 350px;
+    right: 0;
+    margin-top: 40px;
+  }
+}
+/* ================= ABOUT ME SECTION STYLING ================= */
+.about-section {
+  position: relative;
+  padding: 60px 8% 40px 8%;
+  background-color: #0b0f07;
+}
+
+.section-badge {
+  display: inline-block;
+  background-color: #4cb817;
+  color: #0b0f07;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 5px 15px;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.section-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #79ca49;
+  letter-spacing: -0.5px;
+  margin-bottom: 20px;
+}
+
+.about-container {
+  max-width: 65%;
+}
+
+.about-text {
+  color: #a0a89c;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.about-action-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.btn {
+  padding: 12px 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: #4cb817;
+  color: #0b0f07;
+}
+
+.btn-primary:hover {
+  background-color: #5ed426;
+  box-shadow: 0 0 15px rgba(76, 184, 23, 0.4);
+}
+
+.btn-secondary {
+  border: 1px solid #ffffff;
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background-color: #ffffff;
+  color: #0b0f07;
+}
+
+/* ================= EDUCATION SECTION STYLING ================= */
+.education-section {
+  padding: 60px 8% 80px 8%;
+  background-color: #0b0f07;
+}
+
+.education-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5%;
+}
+
+.education-info {
+  width: 50%;
+}
+
+.education-timeline {
+  margin-top: 30px;
+  border-left: 2px solid rgba(121, 202, 73, 0.3);
+  padding-left: 25px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -31px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  background-color: #4cb817;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #4cb817;
+}
+
+.timeline-item .year {
+  color: #4cb817;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.timeline-item h3 {
+  color: #ffffff;
+  font-size: 1.4rem;
+  margin: 5px 0;
+}
+
+.timeline-item .university {
+  color: #79ca49;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.timeline-item .details {
+  color: #8c9488;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Right Side Dashboard Visuals */
+.education-visual {
+  width: 45%;
+}
+
+.metrics-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(121, 202, 73, 0.1);
+  border-radius: 20px;
+  padding: 35px;
+  backdrop-filter: blur(10px);
+}
+
+.metric-item {
+  margin-bottom: 25px;
+}
+
+.metric-item:last-child {
+  margin-bottom: 0;
+}
+
+.metric-header {
+  display: flex;
+  justify-content: space-between;
+  color: #ffffff;
+  font-size: 1rem;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.metric-header i {
+  color: #4cb817;
+  margin-right: 8px;
+}
+
+.metric-header .percentage {
+  color: #79ca49;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  background: linear-gradient(90deg, #4cb817, #79ca49);
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(76, 184, 23, 0.5);
+}
+
+/* Responsive Scaling */
+@media (max-width: 968px) {
+  .education-grid {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .about-container, .education-info, .education-visual {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+/* ================= PROJECTS SECTION STYLING ================= */
+.projects-section {
+  padding: 60px 8% 80px 8%;
+  background-color: #0b0f07;
+}
+
+.projects-grid {
+  display: flex;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.project-card {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(121, 202, 73, 0.1);
+  padding: 30px;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: #4cb817;
+  background: rgba(76, 184, 23, 0.03);
+  box-shadow: 0 10px 30px rgba(76, 184, 23, 0.1);
+}
+
+.project-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #4cb817;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.project-card h3 {
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.project-card p {
+  color: #8c9488;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-tech span {
+  background: rgba(121, 202, 73, 0.1);
+  color: #79ca49;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(121, 202, 73, 0.15);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .projects-grid {
+    flex-direction: column;
+  }
+}
+/* ================= SKILLS SECTION STYLING ================= */
+.skills-section {
+  padding: 60px 8% 60px 8%;
+  background-color: #0b0f07;
+}
+
+.skills-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.skills-category {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.01);
+  border-left: 3px solid #4cb817;
+  padding: 20px 25px;
+}
+
+.skills-category h3 {
+  color: #ffffff;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skills-tags span {
+  background: rgba(255, 255, 255, 0.03);
+  color: #a0a89c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px 16px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.skills-tags span:hover {
+  border-color: #4cb817;
+  color: #ffffff;
+  background: rgba(76, 184, 23, 0.05);
+}
+
+/* ================= FOOTER STYLING ================= */
+.portfolio-footer {
+  background-color: #060a04;
+  padding: 60px 8% 30px 8%;
+  text-align: center;
+  border-top: 1px solid rgba(121, 202, 73, 0.1);
+}
+
+.portfolio-footer p {
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 25px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.footer-links a {
+  color: #8c9488;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-links a:hover {
+  color: #4cb817;
+}
+
+.portfolio-footer .copyright {
+  color: #555c51;
+  font-size: 0.85rem;
+  margin-bottom: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .skills-container {
+    flex-direction: column;
+    gap: 30px;
+  }
+}
